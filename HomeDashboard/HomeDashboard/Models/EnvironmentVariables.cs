@@ -10,11 +10,11 @@ namespace HomeDashboard.Models
     {
         public static string ENVIRONMENT_FILE = "environment.json";
 
-        public string? GoogleApiKey { get; set; }
+        public string? CalendarId { get; set; }
 
-        public EnvironmentVariables(string? googleApiKey)
+        public EnvironmentVariables(string? calendarId)
         {
-            GoogleApiKey = googleApiKey;
+            CalendarId = calendarId;
         }
 
         public void Save(string fileName)

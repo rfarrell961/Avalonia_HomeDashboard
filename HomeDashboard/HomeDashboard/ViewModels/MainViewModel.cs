@@ -3,12 +3,17 @@ using HomeDashboard.Models;
 using HomeDashboard.Models.Contexts;
 using Microsoft.Extensions.DependencyInjection;
 using System;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace HomeDashboard.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
+    public static string APPLICATION_NAME = "HomeDashboard";
+
     private readonly IServiceProvider _services;
+    private readonly CalendarContext _calendarContext;
 
     public SessionContext Session { get; }
 
@@ -30,5 +35,13 @@ public partial class MainViewModel : ViewModelBase
 
         Session = _services.GetRequiredService<SessionContext>();
         Session.CurrentViewModel = _services.GetRequiredService<HomePageViewModel>();
+        _calendarContext = _services.GetRequiredService<CalendarContext>();
+
+        Task startup = StartupAsync();
+    }
+
+    private async Task StartupAsync()
+    {
+        await _calendarContext.LoadCalendarData(CancellationToken.None);
     }
 }
