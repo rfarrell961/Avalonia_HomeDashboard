@@ -8,3 +8,4 @@
 output/
 binlog/
 environment.json
+credentials.json
