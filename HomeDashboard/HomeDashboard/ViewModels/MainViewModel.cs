@@ -1,4 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using HomeDashboard.Models;
+using HomeDashboard.Models.Contexts;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 
@@ -8,17 +10,25 @@ public partial class MainViewModel : ViewModelBase
 {
     private readonly IServiceProvider _services;
 
-    [ObservableProperty]
-    public partial string Greeting { get; set; } = "Welcome to Avalonia!";
+    public SessionContext Session { get; }
 
-    [ObservableProperty]
-    public partial ViewModelBase CurrentViewModel { get; set; }
-
-    public MainViewModel(IServiceProvider services)
+    public MainViewModel(EnvironmentVariables env)
     {
-        _services = services;
+        ServiceCollection services = new ServiceCollection();
 
-        CurrentViewModel = _services.GetRequiredService<HomePageViewModel>();
+        services.AddSingleton(env);
+
+        // View Models
+        services.AddTransient<MainViewModel>();
+        services.AddTransient<HomePageViewModel>();
+
+        // Models
+        services.AddSingleton<CalendarContext>();
+        services.AddSingleton<SessionContext>();
+
+        _services = services.BuildServiceProvider();
+
+        Session = _services.GetRequiredService<SessionContext>();
+        Session.CurrentViewModel = _services.GetRequiredService<HomePageViewModel>();
     }
-
 }

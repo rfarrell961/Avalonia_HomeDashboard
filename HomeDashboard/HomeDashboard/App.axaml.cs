@@ -21,20 +21,7 @@ public partial class App : Application
     {
         EnvironmentVariables env = EnvironmentVariables.Load(EnvironmentVariables.ENVIRONMENT_FILE);
 
-        ServiceCollection services = new ServiceCollection();
-
-        services.AddSingleton(env);
-
-        // View Models
-        services.AddTransient<MainViewModel>();
-        services.AddTransient<HomePageViewModel>();
-        
-        // Models
-        services.AddSingleton<CalendarContext>();
-
-        IServiceProvider serviceProvider = services.BuildServiceProvider();
-
-        MainViewModel mainViewModel = serviceProvider.GetRequiredService<MainViewModel>();
+        MainViewModel mainViewModel = new MainViewModel(env);
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
